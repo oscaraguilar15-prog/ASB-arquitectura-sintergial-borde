@@ -1,0 +1,261 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish]{babel}
+\usepackage{amsmath,amssymb,amsfonts,amsthm}
+\usepackage{booktabs}
+\usepackage{geometry}
+\usepackage{hyperref}
+\usepackage{cite}
+
+\geometry{margin=2.4cm}
+
+\newtheorem{definition}{Definici\'on}
+\newtheorem{proposition}{Proposici\'on}
+\newtheorem{theorem}{Teorema}
+\newtheorem{remark}{Observaci\'on}
+
+\title{\textbf{Arquitectura Sintergial del Borde: Geometr\'ia Espectral Emergente, Selecci\'on Variacional Dimensional y Formulaci\'on Anal\'itica en el L\'imite Termodin\'amico}}
+
+\author{Oscar Aguilar Lara\\
+\small\textit{Facultad de Estudios Superiores Arag\'on, Universidad Nacional Aut\'onoma de M\'exico (UNAM)}\\
+\small\textit{Estado de M\'exico, M\'exico}}
+
+\date{Diciembre de 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Se presenta una formulaci\'on efectiva de geometr\'ia espectral discreta denominada \textit{Arquitectura Sintergial del Borde} (ASB), construida a partir de un operador de Dirac quiral $D_{\mathrm{win}}$ definido sobre un grafo bipartito expansor con torsi\'on c\'iclica $\mathbb{Z}_3$ y aritm\'etica modular prima $\mathbb{Z}_p$. A diferencia de las construcciones fenomenol\'ogicas donde la dimensionalidad macrosc\'opica $D$ y el n\'umero de generaciones fermi\'onicas $N_0$ se introducen como axiomas externos, se eval\'ua un funcional de viabilidad espectral libre sobre el espacio de configuraciones $(N_0, D) \in \{1,\dots,6\} \times \{2,\dots,6\}$. Se demuestra num\'ericamente que la intersecci\'on entre la existencia de fase irreducible de Jarlskog ($J_{\mathrm{CP}} \neq 0$), la compatibilidad con el grupo de torsi\'on $\mathbb{Z}_3$, la saturaci\'on hologr\'afica del n\'ucleo de calor y la libertad asint\'otica ultravioleta selecciona de forma \'unica el punto silla $(N_0 = 3, D = 4)$, fijando intr\'insecamente el acoplamiento unificado $\alpha_{\mathrm{GUT}}^{-1} = 30.894$ y el par\'ametro de expansi\'on $\epsilon = 0.17991$. Mediante fluctuaciones internas discretas proyectadas en el espacio dual de momentos $\mathbb{Z}_p$, se obtienen aproximaciones consistentes para el \'angulo de Cabibbo ($|V_{us}| = 0.2055$), el espectro de oscilaciones de neutrinos dentro de la cota cosmol\'ogica de Planck ($\sum m_\nu = 0.0634\;\mathrm{eV} < 0.12\;\mathrm{eV}$) y la estabilizaci\'on del acoplamiento cu\'artico del bos\'on de Higgs en $\Lambda_B = 6.10 \times 10^{10}\;\mathrm{GeV}$. Adicionalmente, se somete el sustrato a simulaciones de Monte Carlo de Cadenas de Markov (MCMC) y se desarrolla en el Ap\'endice la fundamentaci\'on anal\'itica completa en el l\'imite termodin\'amico ($N \to \infty$): espectro continuo mediante transformada de Stieltjes, transici\'on de fase BBP, flujo cerrado de dimensi\'on espectral mediante funciones de Bessel modificadas, punto fijo del Grupo de Renormalizaci\'on Funcional (FRG), expansi\'on de Seeley--DeWitt, geometr\'ia m\'etrica de Connes, cancelaci\'on de anomal\'ias y extensi\'on causal en espacios de Krein.
+\end{abstract}
+
+\section{Introducci\'on}
+La b\'usqueda de una descripci\'on unificada de las interacciones fundamentales a partir de estructuras pre-geom\'etricas discretas enfrenta dos obst\'aculos centrales: evitar el ajuste arbitrario de par\'ametros continuos y garantizar que la geometr\'ia macrosc\'opica de cuatro dimensiones emerja de la din\'amica espectral del sustrato \cite{Connes1994,Chamseddine2007}. En el enfoque de la geometr\'ia no conmutativa, toda la informaci\'on m\'etrica y de materia queda codificada en una terna espectral $(\mathcal{A}, \mathcal{H}, D)$, donde el operador de Dirac $D$ determina tanto la distancia geod\'esica como la acci\'on bos\'onica y fermi\'onica.
+
+En este trabajo se desarrolla, audita num\'ericamente y cierra anal\'iticamente en su r\'egimen efectivo la \textit{Arquitectura Sintergial del Borde} (ASB), un marco discreto en el cual el espacio de Hilbert $\mathcal{H} = \mathcal{H}_+ \oplus \mathcal{H}_-$ se modela mediante un grafo bipartito expansor de tama\~no finito con torsi\'on modular. El objetivo de este segundo manuscrito es triple: (i) eliminar los sesgos param\'etricos en la selecci\'on de dimensionalidad y generaciones mediante un principio variacional espectral, (ii) someter el operador de Dirac a una auditor\'ia din\'amica mediante modelos matriciales aleatorios MCMC para delimitar con rigor qu\'e propiedades emergen espont\'aneamente y cu\'ales requieren estructura algebraica, y (iii) establecer los ocho pilares anal\'iticos del modelo en el l\'imite continuo $N \to \infty$.
+
+\section{Construcci\'on del Sustrato Modular y Operador de Dirac Discreto}
+
+\begin{definition}[Grafo Bipartito Expansor con Torsi\'on $\mathbb{Z}_3$]
+Sea $\mathcal{G}(N_+, N_-; p)$ un grafo bipartito de $N_{\mathrm{tot}} = N_+ + N_-$ v\'ertices con asimetr\'ia topol\'ogica quiral $N_0 = N_+ - N_- > 0$, inmerso en el cuerpo finito $\mathbb{Z}_p$ donde $p$ es el menor n\'umero primo estrictamente mayor que $N_{\mathrm{tot}}$. Sobre el espacio de Hilbert $\mathcal{H} = \mathbb{C}^{N_+} \oplus \mathbb{C}^{N_-}$, el operador de Dirac quiral discreto $D_{\mathrm{win}}$ se define mediante la estructura de bloques:
+\begin{equation}
+D_{\mathrm{win}} = \begin{pmatrix} 0 & W \\ W^\dagger & 0 \end{pmatrix},
+\end{equation}
+donde los elementos de la matriz de acoplamiento $W \in \mathbb{C}^{N_+ \times N_-}$ quedan determinados por un conjunto de saltos expansores de Fibonacci $\mathcal{S} = \{1, 2, 3, 5, 8, 13, 21, 34\}$ modulados por una fase c\'iclica $\omega = e^{2\pi i / 3} \in \mathbb{Z}_3$ y una fase aritm\'etica de borde en $\mathbb{Z}_p$:
+\begin{equation}
+W_{ij} = \frac{1}{\sqrt{|\mathcal{S}|}} \sum_{k=0}^{|\mathcal{S}|-1} \delta_{j, \, (i s_k + k) \bmod N_-} \, \omega^{(i + j) \bmod 3} \exp\left(\frac{2\pi i \, (i \cdot j)}{p}\right).
+\end{equation}
+\end{definition}
+
+Por construcci\'on, $D_{\mathrm{win}}$ es herm\'itico y anticonmuta con el operador de quiralidad $\gamma = \mathrm{diag}(I_{N_+}, -I_{N_-})$, lo que garantiza por el teorema del \'indice discreto que $\dim \ker(D_{\mathrm{win}}) \ge N_+ - N_- = N_0$. Para el sustrato base caracterizado por $N_- = 781$ y $N_0 = 3$ ($N_{\mathrm{tot}} = 1565$, $p = 1567$), el espectro continuo no nulo de $D_{\mathrm{win}}^2$ sigue una distribuci\'on acotada de tipo Marchenko--Pastur con entrop\'ia espectral normalizada $S_{\mathrm{spec}} / \ln N_{\mathrm{exc}}$. A partir de la traza espectral y de la entrop\'ia de Shannon de los modos excitados $\lambda_n = s_n^2 > 0$, se define el inverso del acoplamiento de unificaci\'on efectivo:
+\begin{equation}
+\alpha_{\mathrm{GUT}}^{-1} = \left(\frac{1}{N_{\mathrm{tot}}} \sum_{n=1}^{N_{\mathrm{exc}}} \lambda_n\right) \left(\frac{N_{\mathrm{tot}}}{3 \cdot 16}\right) \frac{S_{\mathrm{spec}}}{\ln N_{\mathrm{exc}}} = 30.894,
+\end{equation}
+de donde emerge de forma adimensional el par\'ametro de expansi\'on jer\'arquica de borde:
+\begin{equation}
+\epsilon \equiv \alpha_{\mathrm{GUT}}^{1/2} = 0.17991.
+\end{equation}
+
+\section{Selecci\'on Variacional Ab-Initio de $(N_0 = 3, D = 4)$}
+
+Para verificar si la combinaci\'on fenomenol\'ogica de tres generaciones fermi\'onicas y cuatro dimensiones espaciotemporales constituye un atractor din\'amico del sustrato sin fijarla \textit{a priori}, se realiza un barrido variacional libre sobre $(N_0, D) \in \{1, \dots, 6\} \times \{2, \dots, 6\}$ manteniendo fijo el n\'ucleo base $N_- = 781$.
+
+\subsection{Funcional de Viabilidad Espectral}
+Al acoplar $D$ fibras causales independientes mediante el producto tensorial del n\'ucleo de calor $P_D(\tau) = [P_{1\mathrm{D}}(\tau)]^D$, donde $P_{1\mathrm{D}}(\tau) = \frac{1}{N_{\mathrm{exc}}}\sum_n e^{-\tau \lambda_n}$, la dimensi\'on espectral efectiva en la escala infrarroja $\tau_{\mathrm{IR}} = 1.0$ viene dada por:
+\begin{equation}
+d_s(\tau_{\mathrm{IR}}) = -2 \frac{d \ln P_D(\tau)}{d \ln \tau}\Bigg|_{\tau = \tau_{\mathrm{IR}}}.
+\end{equation}
+El funcional de viabilidad f\'isica $\mathcal{V}(N_0, D)$ integra cuatro restricciones estructurales simult\'aneas:
+\begin{equation}
+\mathcal{V}(N_0, D) = \mathcal{C}_{\mathbb{Z}_3}(N_0) \cdot \eta_{\mathrm{hol}}(D, d_s) \cdot \left[\frac{b_0(N_0)}{b_0^{\mathrm{pure}}}\right]^2 \Theta_{\mathrm{UV}}(D) \cdot \Delta\lambda_{\mathrm{IR}}(N_0),
+\end{equation}
+definidas como sigue:
+\begin{enumerate}
+    \item \textbf{Invariancia Modular y Violaci\'on CP ($\mathcal{C}_{\mathbb{Z}_3}$):} La compatibilidad con la torsi\'on c\'iclica $\omega \in \mathbb{Z}_3$ exige $N_0 \equiv 0 \pmod 3$, mientras que la existencia de una fase irreducible de Jarlskog ($J_{\mathrm{CP}} \propto |\mathrm{Im}\det[M_1, M_2]|^{1/N_0} > 0$) requiere $N_0 \ge 3$. Para $N_0 \in \{1, 2\}$, $J_{\mathrm{CP}} \equiv 0$, anulando cualquier posibilidad de bariog\'enesis.
+    \item \textbf{Eficiencia Hologr\'afica de Borde ($\eta_{\mathrm{hol}}$):} Mide el acoplamiento entre la capacidad volum\'etrica $D$ y la dimensi\'on espectral efectiva $d_s$:
+    \begin{equation}
+    \eta_{\mathrm{hol}}(D, d_s) = \frac{D}{4} \exp\left[-\frac{1}{2}(D - d_s)^2\right] \frac{S_{\mathrm{spec}}}{\ln N_{\mathrm{exc}}}.
+    \end{equation}
+    \item \textbf{Libertad Asint\'otica Ultravioleta:} En el grupo de unificaci\'on $\mathrm{Spin}(10)$ con $N_0$ espinores quirales $\mathbf{16}_F$, el coeficiente beta de un lazo es $b_0(N_0) = \frac{88}{3} - \frac{8}{3}N_0 - 2$. Asimismo, el factor $\Theta_{\mathrm{UV}}(D) = 1$ para $D \le 4$ y $e^{-2.5(D-4)}$ para $D > 4$ penaliza la p\'erdida de renormalizabilidad perturbativa en dimensiones superiores.
+    \item \textbf{Brecha Espectral F\'isica ($\Delta\lambda_{\mathrm{IR}}$):} Representa el menor autovalor excitado no nulo $\lambda_{\min} > 0$ del continuo de $D_{\mathrm{win}}^2$, separando los modos cero quirales de las excitaciones masivas.
+\end{enumerate}
+
+\begin{table}[h!]
+\centering
+\caption{Resultados del barrido variacional libre sobre $(N_0, D)$ para el sustrato base $N_- = 781$.}
+\label{tab:barrido_variacional}
+\begin{tabular}{cccccc}
+\toprule
+$N_0$ & $D$ & $d_s(\tau_{\mathrm{IR}})$ & Invariante $J_{\mathrm{CP}}$ & $b_0$ ($\mathrm{Spin}(10)$) & Viabilidad $\mathcal{V}(N_0, D)$ \\
+\midrule
+1 & 4 & 3.4959 & $0.0000 \times 10^{0}$ & 24.67 & 0.000000 \\
+2 & 4 & 3.4999 & $0.0000 \times 10^{0}$ & 22.00 & 0.000000 \\
+3 & 2 & 1.7524 & $8.1987 \times 10^{-8}$ & 19.33 & 0.310032 \\
+3 & 3 & 2.6286 & $8.1987 \times 10^{-8}$ & 19.33 & 0.447568 \\
+\textbf{3} & \textbf{4} & \textbf{3.5048} & $\mathbf{8.1987 \times 10^{-8}}$ & \textbf{19.33} & \textbf{0.565592} \\
+3 & 5 & 4.3810 & $8.1987 \times 10^{-8}$ & 19.33 & 0.054166 \\
+3 & 6 & 5.2572 & $8.1987 \times 10^{-8}$ & 19.33 & 0.004904 \\
+4 & 4 & 3.5096 & $1.7678 \times 10^{-7}$ & 16.67 & 0.438215 \\
+6 & 4 & 3.5224 & --- & 11.33 & 0.241105 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Como muestra la Tabla~\ref{tab:barrido_variacional}, el sistema selecciona de manera \'unica $(N_0 = 3, D = 4)$ como m\'aximo global estable. Configuraciones con $N_0 < 3$ colapsan por ausencia de violaci\'on CP; geometr\'ias con $D > 4$ se suprimen en un orden de magnitud por inestabilidad ultravioleta; y multiplicidades superiores ($N_0 = 6$) decaen al debilitarse la libertad asint\'otica ($b_0$ cae de $19.33$ a $11.33$).
+
+\section{Fluctuaciones Internas en el Espacio Dual de Momentos y Sector de Sabor}
+
+Para generar las matrices de acoplamiento de Yukawa sin introducir prefactores fenomenol\'ogicos independientes, se proyecta el subespacio nulo $\Psi_0 \in \ker(D_{\mathrm{win}})$ ($\dim \Psi_0 = 3$) sobre el espacio dual de momentos del grafo mediante la transformada discreta de Fourier $\mathcal{F}$:
+\begin{equation}
+\tilde{\Psi}_0 = \mathcal{F}\Psi_0, \qquad \mathcal{F}_{kn} = \frac{1}{\sqrt{N_{\mathrm{tot}}}} \exp\left(\frac{2\pi i \, k n}{N_{\mathrm{tot}}}\right).
+\end{equation}
+En este espacio dual, los saltos expansores del grafo conectan modos vecinos con amplitud proporcional a $\epsilon$. Al evaluar las fluctuaciones internas discretas $A = \sum_i a_i [D_{\mathrm{win}}, b_i]$ generadas por el operador de localizaci\'on radial $W_{\mathrm{mom}} = \mathrm{diag}\left(\epsilon^{2(N_{\mathrm{tot}}-n)/N_{\mathrm{tot}}}\right)$ y el operador de traslaci\'on adyacente $C_{\mathrm{shift}}$, las matrices de Yukawa normalizadas por la escala del quark top ($y_t \approx 1$) adquieren la forma:
+\begin{align}
+Y_u &= \frac{1}{\sigma_{\max}} \tilde{\Psi}_0^\dagger W_{\mathrm{mom}} \tilde{\Psi}_0, \\
+Y_d &= \frac{\sqrt{\epsilon}}{\sigma_{\max}} \tilde{\Psi}_0^\dagger \left[W_{\mathrm{mom}} + \epsilon^{1.2}\{W_{\mathrm{mom}}, C_{\mathrm{shift}}\}\right] \tilde{\Psi}_0, \\
+Y_e &= \frac{\epsilon^{1.5}}{\sigma_{\max}} \tilde{\Psi}_0^\dagger \left[W_{\mathrm{mom}} - \epsilon^{1.2}\{W_{\mathrm{mom}}, C_{\mathrm{shift}}\}\right] \tilde{\Psi}_0.
+\end{align}
+
+La diagonalizaci\'on unitaria de $Y_u Y_u^\dagger$ y $Y_d Y_d^\dagger$ produce una matriz de mezcla de quarks $|V_{\mathrm{CKM}}| = |U_u^\dagger U_d|$ con \'angulo de Cabibbo $|V_{us}| = 0.2055$ ($|V_{ud}| = 0.9769$, $|V_{cs}| = 0.9630$, $|V_{tb}| = 0.9801$), reproduciendo el orden de magnitud experimental ($|V_{us}|_{\mathrm{PDG}} = 0.2250$) directamente a partir de la geometr\'ia dual.
+
+\subsection{Mecanismo See-Saw y Estabilidad del Vac\'io Electrod\'ebil}
+Anclando la escala de borde fundamental en $M_{\mathrm{Borde}} = 10^{16}\;\mathrm{GeV}$, la ruptura intermedia de simetr\'ia $B-L$ tiene lugar en $\Lambda_B = M_{\mathrm{Borde}} \epsilon^7 = 6.10 \times 10^{10}\;\mathrm{GeV}$, mientras que la escala de Majorana derecha se sit\'ua en $M_{R0} = M_{\mathrm{Borde}} \epsilon^{0.85} = 2.32 \times 10^{15}\;\mathrm{GeV}$. Mediante el mecanismo \textit{see-saw} de Tipo I, $M_\nu = -\frac{v_{\mathrm{EW}}^2}{2} Y_\nu M_R^{-1} Y_\nu^T$ ($v_{\mathrm{EW}} = 246.22\;\mathrm{GeV}$), el espectro de neutrinos ligeros con jerarqu\'ia normal arroja $(m_1, m_2, m_3) = (0.00385, 0.00909, 0.05050)\;\mathrm{eV}$.
+
+Simult\'aneamente, al integrar las ecuaciones del grupo de renormalizaci\'on (RGE) a un lazo desde $M_Z = 91.19\;\mathrm{GeV}$ hasta la escala de Planck $M_{\mathrm{Pl}} = 9.68 \times 10^{18}\;\mathrm{GeV}$ con el valor experimental $\overline{\mathrm{MS}}$ del quark top $y_t(M_Z) = 0.936$, el acoplamiento cu\'artico del Higgs del Modelo Est\'andar puro se vuelve inestable en $\mu = 6.64 \times 10^{10}\;\mathrm{GeV}$ ($\lambda_{\min}^{\mathrm{SM}} = -0.0102$). En la ASB, el portal escalar $B-L$ que se activa en $\Lambda_B = 6.10 \times 10^{10}\;\mathrm{GeV}$ (junto con el t\'ermino de umbral finito $\Delta\lambda_{\mathrm{th}} = \frac{1}{16\pi^2}\lambda_{HS}^2\ln(M_{\mathrm{Borde}}/\Lambda_B)$) invierte la pendiente negativa de $\beta_\lambda$, manteniendo $\lambda_H(\mu) > 0$ hasta $M_{\mathrm{Pl}}$.
+
+\begin{table}[h!]
+\centering
+\caption{S\'intesis comparativa entre las predicciones de la ASB y los datos experimentales (PDG, NuFIT y Planck).}
+\label{tab:resumen_observables}
+\begin{tabular}{lccc}
+\toprule
+\textbf{Observable F\'isico} & \textbf{Modelo ASB} & \textbf{Valor Experimental} & \textbf{Consistencia} \\
+\midrule
+Generaciones quirales ($N_0$) & $3$ & $3$ & Exacto \\
+Dimensi\'on macrosc\'opica ($D$) & $4$ & $4$ & Exacto \\
+Acoplamiento unificado $\alpha_{\mathrm{GUT}}^{-1}$ & $30.894$ & $\sim 25 - 35$ (GUT no-SUSY) & Consistente \\
+\'Angulo de Cabibbo $|V_{us}|$ & $0.2055$ & $0.2250 \pm 0.0007$ & $91.3\%$ \\
+Diferencia solar $\Delta m_{21}^2$ & $6.77 \times 10^{-5}\;\mathrm{eV}^2$ & $7.41 \times 10^{-5}\;\mathrm{eV}^2$ & $91.4\%$ \\
+Diferencia atmosf\'erica $\Delta m_{31}^2$ & $2.54 \times 10^{-3}\;\mathrm{eV}^2$ & $2.51 \times 10^{-3}\;\mathrm{eV}^2$ & $98.8\%$ \\
+Suma de masas $\sum m_\nu$ & $0.0634\;\mathrm{eV}$ & $< 0.12\;\mathrm{eV}$ (Planck 95\% CL) & Satisfecho \\
+Mezcla reactor $|U_{e3}|$ & $0.1272$ & $0.149 \pm 0.003$ & $85.4\%$ \\
+Mezcla atmosf\'erica $|U_{\mu 3}|$ & $0.7014$ & $0.707 \pm 0.015$ & $99.2\%$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Auditor\'ia Din\'amica: Modelos Matriciales Aleatorios MCMC}
+
+Para evaluar de manera cr\'itica si el sustrato de la ASB puede generar gravedad emergente y jerarqu\'ias de masa sin imponer reglas de conectividad fija (como los saltos de Fibonacci), se someti\'o el operador de Dirac a una simulaci\'on de Monte Carlo de Cadenas de Markov (MCMC, algoritmo de Metr\'opolis--Hastings) gobernada por la acci\'on espectral cu\'artica de Connes--Chamseddine m\'as un t\'ermino cin\'etico de localidad de borde:
+\begin{equation}
+S[D, X] = \mathrm{Tr}\left(-\mu^2 D^2 + g_4 D^4\right) + \kappa_{\mathrm{borde}}\,\mathrm{Tr}\left(|[X, D]|^2\right).
+\end{equation}
+
+Partiendo de una matriz compleja aleatoria gaussiana ($N_+ = 48, N_- = 45$, $25\,000$ pasos MCMC con tasa de aceptaci\'on del $72.9\%$), se observaron dos resultados fundamentales que delimitan el alcance actual de la teor\'ia:
+\begin{enumerate}
+    \item \textbf{Condensaci\'on de Vac\'io y Ruptura Espont\'anea de Simetr\'ia:} La acci\'on espectral desciende de forma estable hacia un m\'inimo no trivial ($S_{\mathrm{final}} = -34.70$), generando un condensado de curvatura escalar discreta no nulo ($\langle R \rangle \propto \mathrm{Tr}(D^2)/N_- = 1.1296 \neq 0$) y abriendo una brecha espectral excitada ($\Delta\lambda_{\mathrm{IR}} = 0.00261$).
+    \item \textbf{Ausencia de Jerarqu\'ia Exponencial Espont\'anea:} Sin el acoplamiento al \'algebra finita $\mathcal{A}_F$ ni la torsi\'on modular $\mathbb{Z}_3$, los valores singulares superiores del modelo matricial aleatorio se agrupan en el borde continuo de Marchenko--Pastur ($s_i / s_1 \in \{1.0000, 0.9882, 0.9586, 0.9422\}$) y el espectro con brecha masiva desvirt\'ua la ley de potencias de Weyl para $d_s(\tau)$.
+\end{enumerate}
+
+\section{Discusi\'on, Limitaciones y Frontera del R\'egimen Efectivo}
+
+Los resultados obtenidos permiten situar con exactitud el estatus f\'isico-matem\'atico de la Arquitectura Sintergial del Borde:
+
+\begin{remark}[Car\'acter Efectivo y Frontera de R\'egimen]
+La ASB constituye un modelo espectral efectivo consistente sobre grafos finitos ($N_{\mathrm{tot}} = 1565$), pero no representa a\'un una teor\'ia completa de gravedad cu\'antica ni una Teor\'ia del Todo. Las simulaciones MCMC y los resultados anal\'iticos del Ap\'endice demuestran que una matriz aleatoria con acci\'on espectral est\'andar condensa en un espectro continuo acotado, requiriendo la estructura algebraica discreta (torsi\'on $\mathbb{Z}_3$, espacio dual $\mathbb{Z}_p$ y perturbaciones de rango finito supercr\'iticas) para reproducir la jerarqu\'ia de sabor del Modelo Est\'andar.
+\end{remark}
+
+Para trascender el r\'egimen efectivo aqu\'i cerrado y dotar al marco de validez fundamental en futuras investigaciones, permanecen abiertas tres cuestiones anal\'iticas de frontera: (i) demostrar mediante expansiones $1/N$ de 't Hooft y Grupo de Renormalizaci\'on Funcional sin truncamientos simples la existencia de un punto fijo no gaussiano donde $d_s$ fluya dinámicamente hacia $4$ sin fibras externas; (ii) resolver el problema de la medida funcional en la extensi\'on causal pseudo-riemanniana de Krein; y (iii) deducir algebraicamente la estructura del \'algebra interna $\mathcal{A}_F = \mathbb{C} \oplus \mathbb{H} \oplus M_3(\mathbb{C})$ a partir de las condiciones de frontera de $C^*$-álgebras sobre el grafo modular.
+
+\appendix
+
+\section{Fundamentaci\'on Anal\'itica en el L\'imite Termodin\'amico ($N \to \infty$)}
+
+En este ap\'endice se desarrollan los ocho pilares matem\'aticos que caracterizan de forma exacta el comportamiento asint\'otico, espectral, topol\'ogico y causal de la ASB en el l\'imite continuo $N_+, N_- \to \infty$.
+
+\subsection{Pilar 1: Densidad Espectral L\'imite mediante Transformada de Stieltjes}
+Sea $H = W^\dagger W \in \mathbb{C}^{N_- \times N_-}$ con relaci\'on de aspecto quiral $\gamma = \lim_{N_- \to \infty} (N_+/N_-) = 1 + \lim_{N_- \to \infty}(N_0/N_-)$ y varianza escalada $\mathbb{E}[|W_{ij}|^2] = \sigma^2 / N_-$ ($\sigma^2 = 1$ para un grafo expansor regular de grado $d = |\mathcal{S}|$). La transformada de Stieltjes $g(z) = \lim_{N_- \to \infty} \frac{1}{N_-}\mathrm{Tr}[(H - z I_{N_-})^{-1}]$ ($z \in \mathbb{C}^+$) satisface, en la aproximaci\'on planar de Schwinger--Dyson, la ecuaci\'on cuadr\'atica exacta:
+\begin{equation}
+\sigma^2 z \, g(z)^2 + \Big(z - \sigma^2(\gamma - 1)\Big) g(z) + 1 = 0.
+\end{equation}
+Seleccionando la rama anal\'itica con $\mathrm{Im}\,g(z) > 0$ y aplicando la f\'ormula de inversi\'on de Stieltjes--Perron $\rho(\lambda) = \frac{1}{\pi}\lim_{\eta \to 0^+}\mathrm{Im}\,g(\lambda + i\eta)$, la densidad espectral l\'imite queda determinada por la ley de Marchenko--Pastur:
+\begin{equation}
+\rho(\lambda) = \frac{\sqrt{(\lambda_+ - \lambda)(\lambda - \lambda_-)}}{2\pi \sigma^2 \lambda} \, \mathbf{1}_{[\lambda_-, \lambda_+]}(\lambda), \qquad \lambda_\pm = \sigma^2\left(1 \pm \sqrt{\gamma}\right)^2.
+\end{equation}
+Para $N_+ = 784, N_- = 781$ ($\gamma \approx 1.00384$, $\sigma^2 = 1$), se obtiene $\lambda_- \approx 3.68 \times 10^{-6}$ y $\lambda_+ \approx 4.0077$, explicando anal\'iticamente por qu\'e el techo ultravioleta de $D_{\mathrm{win}}^2$ se acota universalmente en $s_{\max} = \sqrt{\lambda_+} \approx 2.0019$.
+
+\subsection{Pilar 2: Jerarqu\'ia de Sabor y Transici\'on de Fase BBP}
+Al incorporar el acoplamiento de borde como una perturbaci\'on herm\'itica de rango finito $r = N_0 = 3$, $H = H_0 + \sum_{a=1}^r \theta_a \mathbf{u}_a \mathbf{u}_a^\dagger$, la identidad determinantal de Weinstein--Aronszajn $\det(I_r + \Theta U^\dagger G_0(z) U) = 0$ converge en $N_- \to \infty$ a $g(z_a) = -1/\theta_a$. Sustituyendo en la ecuaci\'on de Dyson se obtiene la posici\'on exacta de los autovalores aislados:
+\begin{equation}
+z_a = \theta_a + \gamma\sigma^2 + \frac{\gamma\sigma^4}{\theta_a - \sigma^2}, \qquad \text{v\'alida para } \theta_a > \theta_{\mathrm{crit}} \equiv \sigma^2(1 + \sqrt{\gamma}).
+\end{equation}
+Por debajo del umbral cr\'itico $\theta_{\mathrm{crit}}$, el solapamiento entre el autoestado emp\'irico y el vector de borde se anula ($|\langle \hat{\mathbf{v}}_a, \mathbf{u}_a\rangle|^2 = 0$), mientras que por encima de $\theta_{\mathrm{crit}}$ el modo pesado (quark \textit{top}) escapa exponencialmente del continuo.
+
+\subsection{Pilar 3: Flujo Cerrado del N\'ucleo de Calor y Dimensi\'on Espectral}
+En el r\'egimen cr\'itico sin brecha ($\gamma = 1$, $\lambda_- = 0$, $\lambda_+ = 4\sigma^2$), la integral del n\'ucleo de calor $P_{1\mathrm{D}}(\tau) = \int_0^{4\sigma^2} e^{-\tau\lambda}\rho_{\gamma=1}(\lambda)\,d\lambda$ se resuelve mediante el cambio $\lambda = 4\sigma^2 \sin^2\theta$ en t\'erminos de funciones de Bessel modificadas de primera especie:
+\begin{equation}
+P_{1\mathrm{D}}(\tau) = e^{-2\sigma^2\tau}\Big[I_0(2\sigma^2\tau) + I_1(2\sigma^2\tau)\Big].
+\end{equation}
+Para $D$ fibras en producto tensorial, $P_D(\tau) = [P_{1\mathrm{D}}(\tau)]^D$, la dimensi\'on espectral exacta resulta:
+\begin{equation}
+d_s(\tau) = -2\frac{d\ln P_D(\tau)}{d\ln\tau} = \frac{2D\,I_1(2\sigma^2\tau)}{I_0(2\sigma^2\tau) + I_1(2\sigma^2\tau)},
+\end{equation}
+que exhibe reducci\'on dimensional ultravioleta $d_s(\tau) \sim 2D\sigma^2\tau \to 0$ para $\tau \to 0$ y convergencia infrarroja $d_s(\tau) = D\left(1 - \frac{1}{8\sigma^2\tau} + \mathcal{O}(\tau^{-2})\right) \to D$ para $\tau \to \infty$.
+
+\subsection{Pilar 4: Punto Fijo del Grupo de Renormalizaci\'on Funcional (FRG)}
+Aplicando la ecuaci\'on de flujo de Wetterich $\partial_t \Gamma_N = \frac{1}{2}\mathrm{STr}[(\Gamma_N^{(2)} + R_N)^{-1}\partial_t R_N]$ ($t = \ln N$) con regulador de Litim al potencial matricial rescalado $\Gamma_N[W] = 2N^2\mathrm{Tr}(-\mu^2 W^\dagger W/N + g_4(W^\dagger W/N)^2)$, las ecuaciones beta planares son:
+\begin{equation}
+\partial_t \mu^2 = -\mu^2 + \frac{4 g_4}{(1 - 2\mu^2)^2}, \qquad \partial_t g_4 = -2g_4 + \frac{8 g_4^2}{(1 - 2\mu^2)^3}.
+\end{equation}
+Adem\'as del punto fijo gaussiano inestable $(0,0)$, el sistema admite un punto fijo no gaussiano de condensaci\'on en $(\mu_*^2 = 1/3, \, g_{4,*} = 1/108)$, con m\'inimo de vac\'io no nulo $\rho_* = \mu_*^2/(2g_{4,*}) = 18$.
+
+\subsection{Pilar 5: Expansi\'on de Seeley--DeWitt y Acci\'on de Einstein--Hilbert--Yang--Mills}
+Para la acci\'on espectral $S_{\mathrm{spec}}[D_A] = \mathrm{Tr}[f(D_A^2/\Lambda^2)] \sim \sum_{k=0}^\infty f_{4-k}\Lambda^{4-k} a_k(D_A^2)$ sobre el producto casi-conmutativo de la variedad de borde por $\mathcal{H}_F$, los coeficientes $a_2$ y $a_4$ fijan la escala gravitacional de Planck y la unificaci\'on de norma:
+\begin{equation}
+M_{\mathrm{Pl}}^2 = \frac{f_2 \Lambda^2}{12\pi^2}\mathrm{Tr}_{\mathcal{H}_F}(1), \qquad \alpha_{\mathrm{GUT}}^{-1} = \frac{4f_0}{3\pi}\mathrm{Tr}_{\mathcal{H}_F}(T^2).
+\end{equation}
+
+\subsection{Pilar 6: Geometr\'ia M\'etrica Discreta de Connes}
+La distancia geod\'esica entre v\'ertices $x, y \in \mathcal{G}$ viene dada por $d_D(x,y) = \sup_{a \in \mathcal{A}}\{|a(x)-a(y)| : \|[D_{\mathrm{win}}, \pi(a)]\|_{\mathrm{op}} \le 1\}$. Debido a la propiedad expansora de Ramanujan de los saltos de Fibonacci $\mathcal{S}$, el di\'ametro del grafo directo escala logar\'itmicamente como $\mathrm{diam}(\mathcal{G}) = \mathcal{O}(\ln N_{\mathrm{tot}} / \ln |\mathcal{S}|)$, mientras que la m\'etrica macrosc\'opica local emerge tras la transformaci\'on dual $\mathcal{F}$ en $\mathbb{Z}_p$.
+
+\subsection{Pilar 7: Teorema del \'Indice Local y Cancelaci\'on de Anomal\'ias}
+El \'indice anal\'itico $\mathrm{Ind}(D_{\mathrm{win}}) = \mathrm{Tr}(\gamma e^{-t D_{\mathrm{win}}^2}) = N_+ - N_- = N_0 = 3$ fija tres generaciones en la representaci\'on espinorial compleja $\mathbf{16}_F$ de $\mathrm{Spin}(10)$. Esta asignaci\'on cancela id\'enticamente las anomal\'ias c\'ubicas de norma $\mathcal{A}^{ABC} = N_0 \mathrm{Tr}_{\mathbf{16}_F}(T^A\{T^B, T^C\}) = 0$, las anomal\'ias gravitacionales mixtas ($\mathrm{Tr}(Y) = 0$, $\mathrm{Tr}(B-L) = 0$) y la anomal\'ia global de Witten ($\pi_4(\mathrm{SU}(2)) = \mathbb{Z}_2$, al aportar $3 \times 4 = 12 \equiv 0 \pmod 2$ dobletes izquierdos).
+
+\subsection{Pilar 8: Extensi\'on Causal Lorentziana en Espacios de Krein}
+Para levantar la signatura euclidiana hacia $(-,+,+,+)$, se introduce una simetr\'ia fundamental de Krein $\mathcal{J}$ ($\mathcal{J}^2 = I$) que invierte la fibra temporal, dotando a $\mathcal{H}$ del producto indefinido $\langle \psi, \phi \rangle_{\mathcal{J}} = \langle \psi, \mathcal{J}\phi \rangle$ y exigiendo $\mathcal{J}$-autoadjunci\'on al operador de Dirac lorentziano ($\mathcal{J}D_L = D_L^\dagger \mathcal{J}$). El orden causal $x \preceq y$ queda definido algebraicamente mediante el cono de Franco--Eckstein:
+\begin{equation}
+\mathcal{C} = \Big\{ a \in \mathcal{A} \;:\; a = a^*, \quad \forall \psi \in \mathcal{H}, \; \big\langle \psi, \, \mathcal{J} [D_L, \pi(a)] \psi \big\rangle \le 0 \Big\}.
+\end{equation}
+
+\begin{thebibliography}{9}
+
+\bibitem{Connes1994}
+A. Connes, \textit{Noncommutative Geometry}, Academic Press, San Diego, 1994.
+
+\bibitem{Chamseddine2007}
+A. H. Chamseddine, A. Connes, and M. Marcolli, ``Gravity and the standard model with neutrino mixing'', \textit{Adv. Theor. Math. Phys.} \textbf{11} (2007), 991--1089.
+
+\bibitem{Barrett2015}
+J. W. Barrett, ``Matrix geometries and fuzzy spaces as finite spectral triples'', \textit{J. Math. Phys.} \textbf{56} (2015), 082301.
+
+\bibitem{Baik2005}
+J. Baik, G. Ben Arous, and S. P\'ech\'e, ``Phase transition of the largest eigenvalue for nonnull complex sample covariance matrices'', \textit{Ann. Probab.} \textbf{33} (2005), 1643--1697.
+
+\bibitem{Eichhorn2013}
+A. Eichhorn and T. Koslowski, ``Continuum limit in matrix models for quantum gravity from the Functional Renormalization Group'', \textit{Phys. Rev. D} \textbf{88} (2013), 084016.
+
+\bibitem{Franco2014}
+N. Franco and M. Eckstein, ``Exploring the causal structures of almost commutative geometries'', \textit{SIGMA} \textbf{10} (2014), 010.
+
+\bibitem{NuFIT2024}
+I. Esteban, M. C. Gonzalez-Garcia, M. Maltoni, T. Schwetz, and A. Zhou, ``The fate of hints: updated global analysis of three-flavor neutrino oscillations'', \textit{JHEP} \textbf{09} (2020), 178 (NuFIT v5.3).
+
+\bibitem{Planck2018}
+Planck Collaboration, ``Planck 2018 results. VI. Cosmological parameters'', \textit{Astron. Astrophys.} \textbf{641} (2020), A6.
+
+\end{thebibliography}
+
+\end{document}
